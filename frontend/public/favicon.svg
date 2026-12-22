@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HP">
+  <rect width="64" height="64" rx="16" fill="#f9f6f3" />
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#6b3e5c" stroke-width="2" stroke-opacity="0.5" />
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#6b3e5c" font-family="Georgia, serif" font-style="italic" font-weight="500" font-size="27">HP</text>
+</svg>

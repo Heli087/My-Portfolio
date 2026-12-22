@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('color-scheme');
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta && (saved === 'dark' || saved === 'light')) {
+            meta.setAttribute('content', saved);
+            document.documentElement.setAttribute('data-theme', saved);
+          } else {
+            var isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>Heli Parmar — Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Heli Parmar, a final-year B.E. Computer Science Engineering student at Gujarat Technological University (GTU)."
+    />
+    <meta property="og:title" content="Heli Parmar — Personal Portfolio" />
+    <meta
+      property="og:description"
+      content="Final-year B.E. CSE student (9.52 CGPA) at GTU. Explore about, education, skills, tools, projects, certifications, and contact information."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
