@@ -16,7 +16,7 @@ DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{(BASE_DIR / 'portfolio.db'
 # CORS
 _raw_origins = os.getenv(
     "ALLOWED_ORIGINS",
-    "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173",
+    "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173,https://heli-portfolio-blush.vercel.app",
 )
 ALLOWED_ORIGINS = [origin.strip() for origin in _raw_origins.split(",") if origin.strip()]
 
