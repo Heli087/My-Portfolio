@@ -1,4 +1,10 @@
-const API_BASE = '';
+import { portfolioFallback } from '../data/portfolioFallback';
+
+const DEFAULT_PROD_API_BASE = 'https://my-portfolio-qknj.onrender.com';
+const API_BASE = (
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.PROD ? DEFAULT_PROD_API_BASE : '')
+).replace(/\/+$/, '');
 
 async function request(path, options = {}) {
   const response = await fetch(`${API_BASE}${path}`, {
@@ -35,7 +41,17 @@ async function request(path, options = {}) {
 }
 
 export const publicApi = {
-  getPortfolio: () => request('/api/public/portfolio'),
+  getPortfolio: async () => {
+    try {
+      const data = await request('/api/public/portfolio');
+      if (data && data.profile) {
+        return data;
+      }
+    } catch {
+      // Fall back to bundled static data when the FastAPI backend is not hosted (e.g. static Vercel deploy).
+    }
+    return portfolioFallback;
+  },
   submitContact: (payload) =>
     request('/api/public/contact', {
       method: 'POST',
