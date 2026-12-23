@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { portfolioFallback } from '../data/portfolioFallback';
 
 const DEFAULT_PROD_API_BASE = 'https://my-portfolio-qknj.onrender.com';
@@ -6,9 +5,6 @@ const API_BASE = (
   import.meta.env.VITE_API_BASE_URL ||
   (import.meta.env.PROD ? DEFAULT_PROD_API_BASE : '')
 ).replace(/\/+$/, '');
-=======
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "https://my-portfolio-qknj.onrender.com";
->>>>>>> 28d53404d304488b5d2f99f0ce9744e62d6fc41b
 
 async function request(path, options = {}) {
   const response = await fetch(`${API_BASE}${path}`, {
